@@ -170,7 +170,269 @@
 <script>
     // 237 Police Staff Data Array
     const policeData = [
- प्र.स.नि.,ओम प्रकाश रोका,Om Prakash Roka,
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सम्पर्क विवरण (Contact Directory)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .search-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            flex: 1;
+        }
+        input[type="text"], select {
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+        }
+        input[type="text"] {
+            flex: 1;
+            min-width: 220px;
+        }
+        input[type="text"]:focus, select:focus {
+            border-color: #2563eb;
+        }
+        .btn-download {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-download:hover {
+            background-color: #15803d;
+        }
+        .stats {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #475569;
+            font-weight: 600;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            max-height: 650px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        thead {
+            background-color: #1e3a8a;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 15px;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        tbody tr:hover {
+            background-color: #eff6ff;
+        }
+        a.phone-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        a.phone-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>सम्पर्क विवरण तालिका (Contact Directory)</h2>
+
+    <div class="controls">
+        <div class="search-group">
+            <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="नाम (नेपाली/English) वा फोन नं. खोज्नुहोस्...">
+            <select id="rankFilter" onchange="filterTable()">
+                <option value="">सबै दर्जा (All Ranks)</option>
+            </select>
+        </div>
+        <button class="btn-download" onclick="downloadCSV()">📥 एक्सेल डाउनलोड (CSV)</button>
+    </div>
+
+    <div class="stats" id="rowCount">कुल विवरण: 0</div>
+
+    <div class="table-wrapper">
+        <table id="dataTable">
+            <thead>
+                <tr>
+                    <th>क्र.सं.</th>
+                    <th>दर्जा</th>
+                    <th>नाम थर (नेपाली)</th>
+                    <th>Name (English)</th>
+                    <th>सम्पर्क नं.</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- डाटा यहाँ लोड हुनेछ -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- कच्चा CSV डाटा -->
+<script id="raw-data" type="text/plain">प्र.ना.उ.,राजु अधिकारी,Raju Adhikari,9881188424
+प्र.नि.,कौशल पराजुली,Kaushal Parajuli,9847572621
+प्र.नि.,विकास कुमार धामी,Bikash Kumar Dhami,9862447590
+प्र.नि.,गणेश ज्ञवाली,Ganesh Gyawali,9841639483
+प्र.ना.नि.,किसन खड्का,Kisan Khadka,9851284577
+प्र.ना.नि.,खगेन्द्र श्रेष्ठ,Khagendra Shrestha,9858090557
+प्र.ना.नि.,दिलिप कुमार चौधरी,Dilip Kumar Chaudhary,9841970555
+प्र.स.नि.,दिलिप योगी,Dilip Yogi,9848286311
+प्र.स.नि.,बिमल खनाल,Bimal Khanal,9866583204
+प्र.स.नि.,गिर बहादुर खत्री (अशक्त),Gir Bahadur Khatri (Ashakta),9857890099
+प्र.स.नि.,शम्भु नेपाली,Shambhu Nepali,9849020852
+प्र.स.नि.,बिर बहादुर थापा,Bir Bahadur Thapa,9844951456
+प्र.स.नि.,भिम बहादुर गुरुङ,Bhim Bahadur Gurung,9848597833
+प्र.स.नि.,सन्तोष कुमार के.सी.,Santosh Kumar K.C.,9857090198
+प्र.ब.ह.,शम्भु श्रेष्ठ,Shambhu Shrestha,9844787596
+प्र.ब.ह.,भुप बहादुर बि.क.,Bhup Bahadur B.K.,9847866169
+प्र.ब.ह.,कृष्ण बहादुर नेपाली,Krishna Bahadur Nepali,9857890474
+प्र.ब.ह.,भक्ति प्रसाद पाण्डे,Bhakti Prasad Pandey,9857090147
+प्र.ब.ह.,लाल बहादुर बोहोरा,Lal Bahadur Bohora,9858490077
+प्र.ब.ह.,बम बहादुर कुँवर,Bam Bahadur Kunwar,9848542223
+प्र.ह.,राम सरन कहार,Ram Saran Kahar,9847326088
+प्र.ह.,पुष्पजंग शाही,Pushpajung Shahi,9866703597
+प्र.ह.,राम बहादुर दमाई,Ram Bahadur Damai,9866225525
+प्र.ह.,ध्रुव थापा,Dhruba Thapa,9858090297
+प्र.ह.,मंगल थारू,Mangal Tharu,9848008964
+प्र.ह.,बिनोद कुमार नेपाली,Binod Kumar Nepali,9865546444
+प्र.ह.,रामदेव चौधरी,Ramdev Chaudhary,9849176620
+प्र.ह.,गौतम सिंह सिख,Gautam Singh Sikh,9860009258
+प्र.ह.,दिपक बहादुर भण्डारी,Dipak Bahadur Bhandari,9848138730
+प्र.ह.,प्रकाश सिंजाली,Prakash Sinjali,9857091195
+प्र.ह.,मिना कुमाल,Mina Kumal,9857091194
+प्र.ह.,दिपक राज गिरी,Dipak Raj Giri,9868107680
+प्र.ह.,सरद कुमार चौधरी,Sarad Kumar Chaudhary,9841023642
+प्र.स.ह.,हिरालाल राना,Hiralal Rana,9857890453
+प्र.स.ह.,प्रेम बहादुर चलाउने,Prem Bahadur Chalaune,9844840538
+प्र.स.ह.,बन्दना लामिछाने,Bandana Lamichhane,9840124988
+प्र.स.ह.,उदय चौधरी,Udaya Chaudhary,9847967122
+प्र.स.ह.,दुर्गा बहादुर पुन,Durga Bahadur Pun,9857899999
+प्र.स.ह.,मिन बहादुर रुचाल,Min Bahadur Ruchal,9847516775
+प्र.स.ह.,बालुराम थापा मगर,Baluram Thapa Magar,9857090855
+प्र.स.ह.,लिलाधर पाण्डे,Liladhar Pandey,9848014437
+प्र.स.ह.,गणेश कुमार चौधरी,Ganesh Kumar Chaudhary,9863333384
+प्र.स.ह.,ओम शंकर चौधरी,Om Shankar Chaudhary,9840585613
+प्र.स.ह.,विजय चौधरी,Bijay Chaudhary,9857890449
+प्र.स.ह.,सपना भट्टराई,Sapana Bhattarai,9861620554
+प्र.स.ह.,लक्ष्मण थारु,Laxman Tharu,9746564599
+प्र.स.ह.,कृष्ण बहादुर सार्की,Krishna Bahadur Sarki,9864345510
+प्र.स.ह.,लक्ष्मण चन्द,Laxman Chand,9822404042
+प्र.स.ह.,रविन्द्र चौधरी,Rabindra Chaudhary,9863142927
+प्र.स.ह.,रवि नेपाली,Rabi Nepali,9865421300
+प्र.स.ह.,सावित्रा खत्री,Sabitra Khatri,9867242647
+प्र.स.ह.,पवित्रा खड्का,Pabitra Khadka,9857837730
+प्र.स.ह.,यम प्रसाद दाहाल,Yam Prasad Dahal,9844915485
+प्र.स.ह.,मन बहादुर भण्डारी,Man Bahadur Bhandari,9869974441
+प्र.स.ह.,चन्द्र बहादुर दर्जी,Chandra Bahadur Darji,9857890216
+प्र.स.ह.,सुरेन्द्र के.सी.,Surendra K.C.,9868123145
+प्र.स.ह.,सुनिल थारु,Sunil Tharu,9858090444
+प्र.स.ह.,रमेश बहादुर थापा मगर,Ramesh Bahadur Thapa Magar,9848262579
+प्र.स.ह.,कृष्ण प्रसाद कँडेल,Krishna Prasad Kandel,9866900333
+प्र.स.ह.,कमल खनाल,Kamal Khanal,9866836881
+प्र.ज.,सुशिला कुमारी थारु,Sushila Kumari Tharu,9748744406
+प्र.ज.,लक्ष्मी थारु,Laxmi Tharu,9866869742
+प्र.ज.,अन्जन वली,Anjan Wali,9867502877
+प्र.ज.,भेजन घर्ति,Bhejan Gharti,9744304966
+प्र.ज.,निरमा थारू,Nirma Tharu,9826500146
+प्र.ज.,रमा चौधरी,Rama Chaudhary,9809537079
+प्र.ज.,मोहनसिंह ठगुन्ना,Mohansingh Thagunna,9869912256
+प्र.ज.,भरत विश्वकर्मा,Bharat Bishwakarma,9822841803
+प्र.ज.,टिका घर्तिमगर,Tika Ghartimagar,9860011590
+प्र.ज.,आशा सुनार,Asha Sunar,9768346850
+प्र.ज.,विशाल पुन मगर,Bishal Pun Magar,9869721012
+प्र.ज.,रामचन्द्र पुन मगर,Ramchandra Pun Magar,9829556331
+प्र.ज.,हिरालाल दाहाल,Hiralal Dahal,9742581242
+प्र.ज.,हिरालाल शाही,Hiralal Shahi,9843765613
+प्र.ज.,खिमराज भण्डारी,Khimraj Bhandari,9762327562
+प्र.ज.,मेनिका बि.क.,Menika B.K.,9848015745
+प्र.ज.,मनु बहादुर खत्री,Manu Bahadur Khatri,9857092131
+प्र.ज.,ममता चौधरी,Mamata Chaudhary,9866744037
+प्र.ज.,तारा बहादुर सारु,Tara Bahadur Saru,9867850115
+प्र.ज.,गोरख बहादुर बस्नेत,Gorakh Bahadur Basnet,9851341743
+प्र.ज.,सतिराम परियार,Satiram Pariyar,9857091667
+प्र.ज.,टेमराज आले,Temraj Ale,9854090752
+प्र.ज.,सुरेश चन्द्र यादव,Suresh Chandra Yadav,9864883521
+प्र.ज.,रेवन्त विष्ट,Rewant Bista,986256161
+प्र.ज.,जानुका रेगामी,Januka Regami,9869786527
+प्र.ज.,विष्णु घर्ति मगर,Bishnu Gharti Magar,9869839392
+प्र.ज.,ऋषी पुरी,Rishi Puri,9841832338
+प्र.ज.,पर्शु थारु,Parshu Tharu,9866849140
+प्र.ज.,दान बहादुर नेपाली,Dan Bahadur Nepali,9867802977
+प्र.ज.,रिमा दहित थारु,Rima Dahit Tharu,9768279771
+प्र.ज.,शुसान्त बहादुर थारु,Shusanta Bahadur Tharu,9842395591
+प्र.ज.,नरेन्द्र विष्ट,Narendra Bista,9842991036
+प्र.ज.,विष्णु कुमार रोका,Bishnu Kumar Roka,9864700500
+प्र.ज.,प्रशुराम कोईरी,Prashuram Koiri,9860724146
+प्र.ज.,प्रवेश थारु,Prabesh Tharu,9840487818
+प्र.ज.,मेघ राज खड्का,Megh Raj Khadka,9847722520
+प्र.ज.,लिला बुढा मगर,Lila Budha Magar,9866704699
+प्र.ज.,दिनेश चौधरी,Dinesh Chaudhary,9866734862
+प्र.ज.,लाहानी थारु,Lahani Tharu,9861236929
+प्र.ज.,सुदन आचार्य,Sudan Acharya,9867256610
+प्र.ज.,बयन रोका मगर,Bayan Roka Magar,9863126660
+प्र.ज.,टिकाराम घर्ती,Tikaram Gharti,9866608461
+प्र.ज.,सम्झना बि.क.,Samjhana B.K.,9761587822
+प्र.का.स.,कृष्ण बहादुर बि.क.,Krishna Bahadur B.K.,9749763187
+प्र.का.स.,प्रेम पुन,Prem Pun,9846391993
+प्र.का.स.,विष्णु बहादुर रोका क्षेत्री,Bishnu Bahadur Roka Chhetri,9849863634
+प्र.का.स.,शिवलाल बिष्ट,Shivalal Bista,9868616952
+प्र.का.स.,विनोद कुमाल के.एम.,Binod Kumal K.M.,9848823449
+प्र.का.स.,हिम बहादुर पुन मगर,Him Bahadur Pun Magar,9867141317
+प्र.का.स.,किसन सोमै मगर,Kisan Somai Magar,9767644777
+प्र.नि.,राम नारायण गुप्ता,Ram Narayan Gupta,9851281961
+प्र.व.ना.नि.,शरण बहादुर भण्डारी,Sharan Bahadur Bhandari,9848064631
+प्र.स.नि.,बसन्तराज गिरी,Basantaraj Giri,9848030885
+प्र.स.नि.,ओम प्रकाश रोका,Om Prakash Roka,
 प्र.ब.ह.,पुष्पा शाह,Pushpa Shah,9866714087
 प्र.ब.ह.,याम बहादुर थापा,Yam Bahadur Thapa,9846380520
 प्र.ह.,रिंकु सिंह सिख,Rinku Singh Sikh,9868143298
@@ -429,4 +691,121 @@
 प्र.ज.,ईश्वर घर्ती,Ishwar Gharti,9840969862
 प्र.ज.,सन्तोष चन्द,Santosh Chand,9860808671
 प्र.ज.,पदम के.सी.,Padam K.C.,9867714184
-प्र.ज.,किरण चौधरी,Kiran Chaudhary,9840969773
+प्र.ज.,किरण चौधरी,Kiran Chaudhary,9840969773</script>
+
+<script>
+    let allData = [];
+    let filteredData = [];
+
+    // पेज लोड हुँदा डाटा पार्स गर्ने
+    window.onload = function() {
+        const rawText = document.getElementById('raw-data').textContent.trim();
+        const lines = rawText.split('\n');
+        const rankSet = new Set();
+
+        lines.forEach((line) => {
+            const parts = line.split(',');
+            if (parts.length >= 3) {
+                const rank = parts[0].trim();
+                const nameNe = parts[1].trim();
+                const nameEn = parts[2].trim();
+                const phone = parts[3] ? parts[3].trim() : '';
+
+                allData.push({ rank, nameNe, nameEn, phone });
+                if (rank) rankSet.add(rank);
+            }
+        });
+
+        // दर्जा फिल्टर ड्रपडाउन भर्ने
+        const rankSelect = document.getElementById('rankFilter');
+        rankSet.forEach(rank => {
+            const option = document.createElement('option');
+            option.value = rank;
+            option.textContent = rank;
+            rankSelect.appendChild(option);
+        });
+
+        filteredData = [...allData];
+        renderTable(filteredData);
+    };
+
+    // तालिकामा डाटा देखाउने
+    function renderTable(data) {
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+
+        data.forEach((item, idx) => {
+            const tr = document.createElement('tr');
+            
+            // फोन नम्बरमा सिधै कल गर्न मिल्ने लिंक बनाउने
+            const cleanPhone = item.phone.replace(/[^0-9]/g, '');
+            const phoneDisplay = item.phone 
+                ? `<a href="tel:${cleanPhone}" class="phone-link">${item.phone}</a>` 
+                : '<span style="color:#94a3b8;">-</span>';
+
+            tr.innerHTML = `
+                <td>${idx + 1}</td>
+                <td><strong>${item.rank}</strong></td>
+                <td>${item.nameNe}</td>
+                <td>${item.nameEn}</td>
+                <td>${phoneDisplay}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        document.getElementById('rowCount').textContent = `कुल विवरण: ${data.length}`;
+    }
+
+    // सर्च र दर्जा फिल्टर गर्ने
+    function filterTable() {
+        const query = document.getElementById('searchInput').value.toLowerCase().trim();
+        const selectedRank = document.getElementById('rankFilter').value;
+
+        filteredData = allData.filter(item => {
+            const matchesRank = selectedRank === '' || item.rank === selectedRank;
+            const matchesQuery = 
+                item.nameNe.toLowerCase().includes(query) ||
+                item.nameEn.toLowerCase().includes(query) ||
+                item.phone.toLowerCase().includes(query) ||
+                item.rank.toLowerCase().includes(query);
+
+            return matchesRank && matchesQuery;
+        });
+
+        renderTable(filteredData);
+    }
+
+    // फिल्टर गरिएको डाटा एक्सेल (CSV) मा डाउनलोड गर्ने
+    function downloadCSV() {
+        if (filteredData.length === 0) {
+            alert("डाउनलोड गर्नको लागि कुनै डाटा छैन!");
+            return;
+        }
+
+        // नेपाली अक्षर एक्सेलमा नबिग्रियोस् भन्नका लागि UTF-8 BOM (\uFEFF) प्रयोग गरिएको छ
+        let csvContent = "\uFEFFक्र.सं.,दर्जा,नाम थर (नेपाली),Name (English),सम्पर्क नं.\n";
+
+        filteredData.forEach((item, index) => {
+            const row = [
+                index + 1,
+                `"${item.rank}"`,
+                `"${item.nameNe}"`,
+                `"${item.nameEn}"`,
+                `"${item.phone}"`
+            ].join(",");
+            csvContent += row + "\n";
+        });
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.setAttribute("href", url);
+        link.setAttribute("download", "Contact_Directory.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+
+</body>
+</html>
