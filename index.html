@@ -1,222 +1,384 @@
- <div class="header">
-        <div class="logo-container">
-        </div>
-        <h1>जिल्ला प्रहरी कार्यालय प्युठान</h1>
-        <p>"सत्य, सेवा सुरक्षणम्"</p>
-    </div>
-      
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>जिल्ला प्रहरी कार्यालय प्युठान - सम्पर्क विवरण</title>
-<style>
-body{font-family:Arial,'Noto Sans Devanagari',sans-serif;margin:0;background:#f4f7fb;color:#222}
-header{background:#0b3d91;color:white;padding:18px;text-align:center}
-header h1{margin:0;font-size:26px;font-weight:bold}
-header p{margin:6px 0 0}
-.container{max-width:1000px;margin:20px auto;padding:0 14px}
-.search{width:100%;padding:14px;font-size:18px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
-table{width:100%;border-collapse:collapse;background:white;margin-top:18px}
-th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}
-th{background:#e8eef9}
-tr:hover{background:#f7f9fd}
-.count{margin-top:10px;color:#555}
-@media(max-width:600px){
-header h1{font-size:21px}
-th,td{padding:8px;font-size:14px}
-}
-</style>
-</head>
-<body>
-<header>
-<h1>जिल्ला प्रहरी कार्यालय प्युठान</h1>
-<p>कर्मचारी सम्पर्क विवरण</p>
-</header>
-<div class="container">
-<input id="search" class="search" placeholder="नाम, दर्जा वा फोन नम्बर खोज्नुहोस्...">
-<div id="count" class="count"></div>
-<table>
-<thead><tr><th>क्र.सं.</th><th>दर्जा</th><th>नाम</th><th>फोन नम्बर</th></tr></thead>
-<tbody id="tbody"></tbody>
-</table>
-</div>
-<script>
-const data=[{"rank": "प्र.नि.", "name": "राम नारायण गुप्ता", "phone": "9851281961"}, {"rank": "प्र.व.ना.नि.", "name": "शरण बहादुर भण्डारी", "phone": "9848064631"}, {"rank": "प्र.स.नि.", "name": "बसन्तराज गिरी", "phone": "9848030885"}, {"rank": "प्र.ब.ह.", "name": "पुष्पा शाह", "phone": "9866714087"}, {"rank": "प्र.ब.ह.", "name": "याम बहादुर थापा", "phone": "9846380520"}, {"rank": "प्र.ह.", "name": "रिंकु सिंह सिख", "phone": "9868143298"}, {"rank": "प्र.ह.", "name": "जोख बहादुर चौधरी", "phone": "9844941081"}, {"rank": "प्र.स.ह.", "name": "विरबल चौधरी", "phone": "9847967098"}, {"rank": "प्र.स.ह.", "name": "भरत कुमार रावल", "phone": "9848960355"}, {"rank": "प्र.स.ह.", "name": "सन्दिप हिस्की", "phone": "9860056735"}, {"rank": "प्र.स.ह.", "name": "करन लाल पुन", "phone": "9857090892"}, {"rank": "प्र.स.ह.", "name": "सुरेश चन्द", "phone": "9849435619"}, {"rank": "प्र.ज.", "name": "गिरिजा न्यौपाने", "phone": "9848120699"}, {"rank": "प्र.ज.", "name": "शान्ती चौधरी", "phone": "9864974854"}, {"rank": "प्र.ज.", "name": "बिष्णु कुमारी मगर", "phone": "9867452417"}, {"rank": "प्र.ज.", "name": "खिमलाल बुढाथोकी", "phone": "9864345797"}, {"rank": "प्र.ज.", "name": "देवेन्द्र विश्वकर्मा", "phone": "9844857356"}, {"rank": "प्र.ज.", "name": "सुनिल पासी", "phone": "9846131345"}, {"rank": "प्र.का.स.", "name": "हरि बहादुर मगर", "phone": "9847734673"}, {"rank": "प्र.नि.", "name": "महेश्वरी बिष्ट", "phone": "9843865965"}, {"rank": "प्र.ना.नि.", "name": "विष्णु बहादुर के.सी.", "phone": "9843082553"}, {"rank": "प्र.स.नि.", "name": "नारायण बहादुर खड्का", "phone": "9847838060"}, {"rank": "प्र.स.नि.", "name": "रेकम थापा", "phone": "9858032512"}, {"rank": "प्र.स.नि.", "name": "नारायण पराजुली", "phone": "9857090087"}, {"rank": "प्र.ब.ह.", "name": "रेशम राज रेग्मी", "phone": "9848125178"}, {"rank": "प्र.ब.ह.", "name": "राम बहादुर चौधरी", "phone": "9847186068"}, {"rank": "प्र.ब.ह.", "name": "बम बहादुर कुँवर", "phone": "9848542223"}, {"rank": "प्र.ब.ह.", "name": "दुर्गालाल चौधरी", "phone": "9847806575"}, {"rank": "प्र.ह.", "name": "चन्द्रा कुमारी राना", "phone": "9749777059"}, {"rank": "प्र.ह.", "name": "पुनिराम चौधरी", "phone": "9767615860"}, {"rank": "प्र.ह.", "name": "यम बहादुर गाह मगर", "phone": "9846159000"}, {"rank": "प्र.स.ह.", "name": "मन्जु कुवर", "phone": "9867100422"}, {"rank": "प्र.स.ह.", "name": "धन बहादुर महत", "phone": "9842105915"}, {"rank": "प्र.ज.", "name": "सुशान्त सुनार", "phone": "9863703016"}, {"rank": "प्र.ज.", "name": "दिपेन्द्र न्यौपाने", "phone": "9869600691"}, {"rank": "प्र.ज.", "name": "संजय चौधरी", "phone": "9807467302"}, {"rank": "प्र.ज.", "name": "दुर्गा तङ्नामी", "phone": "9869793002"}, {"rank": "प्र.ज.", "name": "भुपेन्द्र घर्ति मगर", "phone": "9869984753"}, {"rank": "pr.j.", "name": "पुनम महतो", "phone": "9815550873"}, {"rank": "प्र.ज.", "name": "करिना चौधरी", "phone": "9822990191"}, {"rank": "प्र.ज.", "name": "पुजा चौधरी", "phone": "9848366465"}, {"rank": "प्र.ज.", "name": "सन्तोस अधिकारी", "phone": "9866914744"}, {"rank": "प्र.ज.", "name": "चद्र बहादुर पुन", "phone": "9861099204"}, {"rank": "प्र.ज.", "name": "सपना कुमारी राना", "phone": "9848540894"}, {"rank": "प्र.ज.", "name": "घनश्याम भुषाल", "phone": "9863291064"}, {"rank": "प्र.ज.", "name": "मुक्त बहादुर पुन", "phone": "9844968665"}, {"rank": "प्र.का.स.", "name": "याम बहादुर जि.सी.", "phone": "9844708736"}, {"rank": "प्र.स.नि.", "name": "फजलेबारी मुसलमान", "phone": "9857890786"}, {"rank": "प्र.ह.", "name": "शिव कुमार चौधरी", "phone": "9845298286"}, {"rank": "प्र.ह.", "name": "सुवास जि.सी.", "phone": "9868215647"}, {"rank": "प्र.स.ह.", "name": "सुमन कुमार भण्डारी", "phone": "9848378686"}, {"rank": "प्र.स.ह.", "name": "सिताराम चौधरी", "phone": "9847803313"}, {"rank": "प्र.ज.", "name": "आर्यन पुन मगर", "phone": "9867065787"}, {"rank": "प्र.ज.", "name": "जिवन चौधरी", "phone": "9744267144"}, {"rank": "प्र.नि.", "name": "सुजन बाबु विश्वकर्मा", "phone": "9867635685"}, {"rank": "प्र.ना.नि.", "name": "हस्ते घर्ति मगर", "phone": "9857821717"}, {"rank": "प्र.स.नि.", "name": "टेक बहादुर रावल", "phone": "9768319479"}, {"rank": "प्र.ब.ह.", "name": "मेगराज सुनार", "phone": "9847893215"}, {"rank": "प्र.ब.ह.", "name": "श्रीकृष्ण भट्ट", "phone": "9847509070"}, {"rank": "प्र.ह.", "name": "भगवानदिन यादव", "phone": "9849822043"}, {"rank": "प्र.ह.", "name": "भुपेन्द्र बहादुर पुन मगर", "phone": "9847914166"}, {"rank": "प्र.ह.", "name": "वामदेव गिरी", "phone": "9860176634"}, {"rank": "प्र.स.ह.", "name": "कृष्ण बहादुर सारू", "phone": "9844856006"}, {"rank": "प्र.स.ह.", "name": "गंगा घर्ती मगर", "phone": "9847952646"}, {"rank": "प्र.ज.", "name": "जिरा नेपाली", "phone": "9806210834"}, {"rank": "प्र.ज.", "name": "अनिल परियार", "phone": "9868660782"}, {"rank": "प्र.ज.", "name": "बालाराम झाक्री मगर", "phone": "9864740431"}, {"rank": "प्र.ज.", "name": "सुर्य बहादुर सुनार", "phone": "9761572271"}, {"rank": "प्र.ज.", "name": "सोम कुमारी महरा", "phone": "9866920539"}, {"rank": "प्र.ज.", "name": "केशव वि.क.", "phone": "9843014849"}, {"rank": "प्र.ज.", "name": "विकास सुनार", "phone": "9847000330"}, {"rank": "प्र.ज.", "name": "गंगाराम बि.क.", "phone": "9840784671"}, {"rank": "प्र.का.स.", "name": "चन्द्र बहादुर थारु", "phone": "9748717399"}, {"rank": "प्र.स.नि.", "name": "शिवलाल पौडेल", "phone": "9848074989"}, {"rank": "प्र.ह.", "name": "सिताराम चौधरी", "phone": "9866710571"}, {"rank": "प्र.स.ह.", "name": "अमर राज चौधरी", "phone": "9848126855"}, {"rank": "प्र.ज.", "name": "अमर वली", "phone": "9844723847"}, {"rank": "प्र.ज.", "name": "युवराज बस्याल", "phone": "9822876153"}, {"rank": "प्र.ज.", "name": "सुर्य बहादुर पल्ली मगर", "phone": "9844827134"}, {"rank": "प्र.स.नि.", "name": "निर्दोष जि.सी.", "phone": "9867729616"}, {"rank": "प्र.ह.", "name": "चित्र बहादुर के.सी.", "phone": "9869597240"}, {"rank": "प्र.स.ह.", "name": "प्रभात थापा", "phone": "9849754340"}, {"rank": "प्र.स.ह.", "name": "धनिराम थारु", "phone": "9861862667"}, {"rank": "प्र.स.ह.", "name": "विर कुमारी चौधरी", "phone": "9868116349"}, {"rank": "प्र.ज.", "name": "बसन्ता कुमारी घर्ती क्षेत्री", "phone": "9868070388"}, {"rank": "प्र.ज.", "name": "सबिता थापा", "phone": "9867686878"}, {"rank": "प्र.का.स.", "name": "मदन खड्का", "phone": "9847977112"}, {"rank": "प्र.स.नि.", "name": "मिन बहादुर सेनवली", "phone": "9866930873"}, {"rank": "प्र.ब.ह.", "name": "ठाकुर प्रसाद चौधरी", "phone": "9768993902"}, {"rank": "प्र.स.ह.", "name": "होमजंग चन्द", "phone": "9867823188"}, {"rank": "प्र.ज.", "name": "रविन चौधरी", "phone": "9824590241"}, {"rank": "प्र.ज.", "name": "विष्णु विष्ट", "phone": "9843625506"}, {"rank": "प्र.ज.", "name": "निरमा थारू", "phone": "9826500146"}, {"rank": "प्र.ज.", "name": "सरोज मल्ल", "phone": "9847801630"}, {"rank": "प्र.स.नि.", "name": "मोहन बिष्ट", "phone": "9864556176"}, {"rank": "प्र.ह.", "name": "बम बहादुर खासु", "phone": "9846336489"}, {"rank": "प्र.ह.", "name": "दयाराम यादव", "phone": "9708591141"}, {"rank": "प्र.स.ह.", "name": "निराकार श्रेष्ठ", "phone": "9843171600"}, {"rank": "प्र.स.ह.", "name": "कमल खनाल", "phone": "9866836881"}, {"rank": "प्र.स.ह.", "name": "नविन पुन", "phone": "9847958710"}, {"rank": "प्र.ज.", "name": "राज कुमार चौधरी", "phone": "9866717828"}, {"rank": "प्र.ज.", "name": "दिपा श्रेष्ठ", "phone": "9864957052"}, {"rank": "प्र.ब.ह.", "name": "रेशम बहादुर रेउले", "phone": "9844844990"}, {"rank": "प्र.स.ह.", "name": "प्रविन चौधरी", "phone": "9851282363"}, {"rank": "प्र.स.ह.", "name": "सुरेन्द्र के.सी.", "phone": "9868123145"}, {"rank": "प्र.ज.", "name": "चेतलाल बि.क.", "phone": "9866961251"}, {"rank": "प्र.ज.", "name": "इन्द्रदेव डाँगी", "phone": "9866164255"}, {"rank": "प्र.स.नि.", "name": "फतेसिंह थारु", "phone": "9848070769"}, {"rank": "प्र.ह.", "name": "मन्नु कुमार चौधरी", "phone": "9868002500"}, {"rank": "प्र.ह.", "name": "शिव प्रसाद चौधरी", "phone": "9849218573"}, {"rank": "प्र.स.ह.", "name": "रिता चौधरी", "phone": "9867596573"}, {"rank": "प्र.ज.", "name": "सुरेन्द्र चौधरी", "phone": "9841829834"}, {"rank": "प्र.ज.", "name": "मोहन सिंह डाँगी", "phone": "9841540605"}, {"rank": "प्र.स.नि.", "name": "विरवल वली", "phone": "9847878771"}, {"rank": "प्र.ह.", "name": "हस्तविर चौधरी", "phone": "9867036593"}, {"rank": "प्र.स.ह.", "name": "जित चौधरी", "phone": "9849516951"}, {"rank": "प्र.स.ह.", "name": "टोप बहादुर बुढा", "phone": "9868202257"}, {"rank": "प्र.ज.", "name": "समन रावत", "phone": "9822920116"}, {"rank": "प्र.स.नि.", "name": "चन्द्रदेब कुवंर", "phone": "9857890008"}, {"rank": "प्र.ह.", "name": "दाम बहादुर बि.सी.", "phone": "9846790964"}, {"rank": "प्र.स.ह.", "name": "पुर्ण बहादुर घर्ति मगर", "phone": "9844989704"}, {"rank": "प्र.ज.", "name": "विशाल घर्तीमगर", "phone": "9844726135"}, {"rank": "प्र.ज.", "name": "सुमन भट्टराई", "phone": "9848497200"}, {"rank": "प्र.ज.", "name": "सुरज थारु", "phone": "9868006703"}, {"rank": "प्र.ज.", "name": "जुजु गुरुङ", "phone": "9814588742"}, {"rank": "प्र.ज.", "name": "पवित्रा के.सी. (सारु)", "phone": "9809527204"}, {"rank": "प्र.ना.नि.", "name": "शेर बहादुर बुढाथोकी", "phone": "9841012060"}, {"rank": "प्र.ह.", "name": "कृष्ण बहादुर कठायत", "phone": "9866927019"}, {"rank": "प्र.ह.", "name": "नारायण प्रसाद पन्थी", "phone": "9847384022"}, {"rank": "प्र.स.ह.", "name": "निम बहादुर खड्का", "phone": "9848294403"}, {"rank": "प्र.ज.", "name": "राम कुमार थारु", "phone": "9849933048"}, {"rank": "प्र.ज.", "name": "राजदेव चौधरी", "phone": "9847800522"}, {"rank": "प्र.स.नि.", "name": "सौजन डाँगी", "phone": "9866983667"}, {"rank": "प्र.ह.", "name": "संजय पासी", "phone": "9845414315"}, {"rank": "प्र.ह.", "name": "गञ्ज बहादुर भण्डारी", "phone": "9849095330"}, {"rank": "प्र.स.ह.", "name": "प्रदिप चौधरी", "phone": "9862736123"}, {"rank": "प्र.स.ह.", "name": "राकेश चौधरी", "phone": "9864821762"}, {"rank": "प्र.ज.", "name": "अरुण कुमार चौधरी", "phone": "9808586872"}, {"rank": "प्र.ना.नि.", "name": "चेतराम चौधरी", "phone": "9868335293"}, {"rank": "प्र.ह.", "name": "उपेन्द्र थापा", "phone": "9847163265"}, {"rank": "प्र.स.ह.", "name": "कृष्ण प्रसाद कुँडेल", "phone": "9866900333"}, {"rank": "प्र.स.ह.", "name": "नारायण घिमिरे", "phone": "9860643791"}, {"rank": "प्र.ज.", "name": "सञ्जय सुनार", "phone": "९८६७१Nz२८६"}, {"rank": "प्र.ज.", "name": "माया कुमारी थारु", "phone": "9848356074"}, {"rank": "प्र.स.नि.", "name": "राम बहादुर आले", "phone": "9857065661"}, {"rank": "प्र.ह.", "name": "महेन्द्र बहादुर थापा", "phone": "9846456664"}, {"rank": "प्र.ह.", "name": "रमेश राना", "phone": "9849385549"}, {"rank": "प्र.स.ह.", "name": "सुनिल थारु", "phone": "9858090444"}, {"rank": "प्र.ज.", "name": "संगिता श्रेष्ठ", "phone": "9866582120"}, {"rank": "प्र.स.नि.", "name": "सत्रोहन चौधरी", "phone": "9848335665"}, {"rank": "प्र.ह.", "name": "दिलिप कुमार थारू", "phone": "9849378153"}, {"rank": "प्र.ह.", "name": "लालदास थारु", "phone": "9849671339"}, {"rank": "प्र.स.ह.", "name": "मन बहादुर भण्डारी", "phone": "9869974441"}, {"rank": "प्र.स.ह.", "name": "बिना थापा मगर", "phone": "9843813045"}, {"rank": "प्र.ज.", "name": "कृष्ण बहादुर खाल", "phone": "9867087115"}, {"rank": "प्र.ज.", "name": "लक्ष्मण चौधरी थारु", "phone": "9857092086"}, {"rank": "प्र.ज.", "name": "राकेश सुनार", "phone": "9843322985"}, {"rank": "प्र.ज.", "name": "बल बहादुर वि.क.", "phone": "9849332177"}, {"rank": "प्र.ज.", "name": "सरीता घर्ती मगर", "phone": "9842918617"}, {"rank": "प्र.ज.", "name": "रिम बहादुर सोमै", "phone": "9745431153"}, {"rank": "प्र.का.स.", "name": "सन्तलाल कसाई", "phone": "9847930128"}, {"rank": "प्र.स.ह.", "name": "गिर बहादुर खड्का", "phone": "9866903288"}, {"rank": "प्र.स.ह.", "name": "धर्मानन्द देवकोटा", "phone": "9860050503"}, {"rank": "प्र.ज.", "name": "दिनेश बहादुर कनौजे मगर", "phone": "9827457961"}, {"rank": "प्र.ज.", "name": "निमराज कुमाल", "phone": "9822885901"}, {"rank": "प्र.ज.", "name": "शिव शंकर थारु", "phone": "9822494820"}, {"rank": "प्र.ह.", "name": "खकेन्द्र के.सी.", "phone": "9868632672"}, {"rank": "प्र.स.ह.", "name": "गोबिन्द घर्ति मगर", "phone": "9844378533"}, {"rank": "प्र.स.ह.", "name": "निशा कुमाल", "phone": "9847222895"}, {"rank": "प्र.ज.", "name": "सिर्जन चौधरी", "phone": "9762595345"}, {"rank": "प्र.ज.", "name": "कृष्ण चन्द", "phone": "9842343333"}, {"rank": "प्र.ज.", "name": "सुनिल रोका मगर", "phone": "9845717367"}, {"rank": "प्र.स.नि.", "name": "कुल बहादुर खत्री", "phone": "9847825926"}, {"rank": "प्र.ह.", "name": "शोव बहादुर अधिकारी", "phone": "9866928333"}, {"rank": "प्र.स.ह.", "name": "पुरुषोतम वली", "phone": "9742232749"}, {"rank": "प्र.स.ह.", "name": "सन्तोष मल्ल", "phone": "9864981796"}, {"rank": "प्र.स.ह.", "name": "अरविन्द कुमार चौधरी", "phone": "9841786295"}, {"rank": "प्र.स.ह.", "name": "डिल्लीराज खनाल", "phone": "9847553158"}, {"rank": "प्र.ज.", "name": "पंकज चौधरी", "phone": "9864803916"}, {"rank": "प्र.स.नि.", "name": "गोपाल जेठारा", "phone": "9842660854"}, {"rank": "प्र.ह.", "name": "जुद्ध बहादुर बि.क.", "phone": "9869475191"}, {"rank": "प्र.स.ह.", "name": "रमेश थापा", "phone": "9847693355"}, {"rank": "प्र.ज.", "name": "प्रकाश गिरी", "phone": "9864960795"}, {"rank": "प्र.ज.", "name": "लिल बहादुर पुन मगर", "phone": "9844271259"}, {"rank": "प्र.स.नि.", "name": "डण्ड बहादुर पुन", "phone": "9849395392"}, {"rank": "प्र.ह.", "name": "राजेन्द्र चौधरी", "phone": "9868020460"}, {"rank": "प्र.ह.", "name": "राम लखन थारु", "phone": "9860406948"}, {"rank": "प्र.ज.", "name": "धन बहादुर सार्की", "phone": "9766435866"}, {"rank": "प्र.ज.", "name": "राम प्रकाश यादव", "phone": "9744310072"}, {"rank": "प्र.स.नि.", "name": "पासमान कैला", "phone": "9868375535"}, {"rank": "प्र.ब.ह.", "name": "दिपक बहादुर धामी", "phone": "9849734707"}, {"rank": "प्र.ज.", "name": "मनिष हरिजन", "phone": "9845997801"}, {"rank": "प्र.ज.", "name": "विमल वि.क.", "phone": "9803866801"}, {"rank": "प्र.ज.", "name": "कपिल कुमार बाठामगर", "phone": "9868620500"}, {"rank": "प्र.ज.", "name": "संजय कुमार चौधरी", "phone": "9809859078"}, {"rank": "प्र.स.नि.", "name": "सिउधन खत्री", "phone": "9847852547"}, {"rank": "प्र.ह.", "name": "कितीम चौधरी", "phone": "9845226715"}, {"rank": "प्र.स.ह.", "name": "सन्तराम चौधरी", "phone": "9805492606"}, {"rank": "प्र.ज.", "name": "केशव पुन", "phone": "9749758631"}, {"rank": "प्र.ज.", "name": "किरण चौधरी", "phone": "9765976514"}, {"rank": "प्र.स.नि.", "name": "भिम बहादुर गुरुङ", "phone": "9848597833"}, {"rank": "प्र.ह.", "name": "गोविन्द्र बहादुर गुरुङ", "phone": "9860532916"}, {"rank": "प्र.स.ह.", "name": "हिमाल जि.सी.", "phone": "9848096143"}, {"rank": "प्र.स.ह.", "name": "रंग बहादुर बस्नेत", "phone": "9861590139"}, {"rank": "प्र.ज.", "name": "लोकेन्द्र चन्द", "phone": "9866084732"}, {"rank": "प्र.ज.", "name": "सविना कुवँर", "phone": "9748760889"}, {"rank": "प्र.ना.नि.", "name": "गोगन सिंह", "phone": "9857871915"}, {"rank": "प्र.ह.", "name": "सुर्य बहादुर खड्का", "phone": "9847861884"}, {"rank": "प्र.स.ह.", "name": "लिला कुमारी वली", "phone": "9858090699"}, {"rank": "प्र.स.ह.", "name": "गोपालमणी चौधरी", "phone": "9845721475"}, {"rank": "प्र.ज.", "name": "दिपक बि.क.", "phone": "9849186068"}, {"rank": "प्र.ज.", "name": "तुला राम लोहार", "phone": "9863090379"}, {"rank": "प्र.स.नि.", "name": "सन्तोष कुमार के.सी.", "phone": "9857090198"}, {"rank": "प्र.ह.", "name": "गोविन्द परियार", "phone": "9867608180"}, {"rank": "प्र.ज.", "name": "राम बाबु गोडिया", "phone": "9842321608"}, {"rank": "प्र.ज.", "name": "अनिता चौधरी", "phone": "9814511414"}, {"rank": "प्र.ज.", "name": "अशोक कुमार थारु", "phone": "9857092374"}, {"rank": "प्र.ह.", "name": "जिवन खत्री", "phone": "9765573755"}, {"rank": "प्र.स.ह.", "name": "जनक थापा मगर", "phone": "9847134512"}, {"rank": "प्र.स.ह.", "name": "रेकम खड्का", "phone": "9867210393"}, {"rank": "प्र.ज.", "name": "लक्ष्मण सुनार", "phone": "9742986634"}, {"rank": "प्र.ज.", "name": "टिका कुँवर", "phone": "9857090585"}, {"rank": "प्र.ना.नि.", "name": "विष्णु प्रसाद न्यौपाने", "phone": "9864722519"}, {"rank": "प्र.स.नि.", "name": "पिताम्बर भण्डारी", "phone": "9843943428"}, {"rank": "प्र.ह.", "name": "मदन प्रसाद शर्मा", "phone": "9858071773"}, {"rank": "प्र.ह.", "name": "शरद के.सी", "phone": "9857890152"}, {"rank": "प्र.ह.", "name": "चुमान सिंह पुन", "phone": "9858090911"}, {"rank": "प्र.स.ह.", "name": "ईन्द्र चौधरी", "phone": "9844936791"}, {"rank": "प्र.स.ह.", "name": "आनन्द बेलबासे", "phone": "9847489852"}, {"rank": "प्र.स.ह.", "name": "प्रकाश विष्ट", "phone": "9860597572"}, {"rank": "प्र.स.ह.", "name": "टेकराज अधीकारी", "phone": "9862481558"}, {"rank": "प्र.ज.", "name": "इश्वर सिंह ठकुरी", "phone": "9864343281"}, {"rank": "प्र.ज.", "name": "जिवराज गिरी", "phone": "9844836079"}, {"rank": "प्र.ज.", "name": "ईश्वर घर्ती", "phone": "9840969862"}, {"rank": "प्र.ज.", "name": "सन्तोष चन्द", "phone": "9860808671"}, {"rank": "प्र.ज.", "name": "पदम के.सी.", "phone": "9867711184"}, {"rank": "प्र.ज.", "name": "किरण चौधरी", "phone": "9840969773"}];
-const tbody=document.getElementById('tbody');
-const count=document.getElementById('count');
-function render(list, searching=false){
-if(!searching){
-  tbody.innerHTML='';
-  document.querySelector('table').style.display='none';
-  count.textContent='नाम, दर्जा वा फोन नम्बर लेखेर खोज्नुहोस्';
-  return;
-}
-document.querySelector('table').style.display='table';
-tbody.innerHTML=list.map((x,i)=>`<tr><td>${i+1}</td><td>${x.rank}</td><td>${x.name}</td><td><a href="tel:${x.phone}">${x.phone}</a></td></tr>`).join('');
-count.textContent=list.length ? `भेटिएका ${list.length} जना कर्मचारी` : 'कुनै विवरण भेटिएन';
-}
-document.getElementById('search').addEventListener('input',e=>{
-const q=e.target.value.trim().toLowerCase();
-if(!q){ render([], false); return; }
-render(data.filter(x=>x.rank.toLowerCase().includes(q)||x.name.toLowerCase().includes(q)||x.phone.includes(q)), true);
-});
-render([], false);
-</script>
-</body><!DOCTYPE html>
-<html lang="ne">
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>जिल्ला प्रहरी कार्यालय प्युठान - सम्पर्क विवरण</title>
-    
-    <!-- Browser Tab Favicon Link -->
-    <link rel="icon" type="image/png" href="https://wikimedia.org">
-    
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: #f4f6f9;
-            color: #333;
-            padding: 20px;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        /* Header and Logo Styles */
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 3px solid #004163;
-            padding-bottom: 20px;
-        }
-        .logo-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-        .police-logo {
-            width: 100px;
-            height: auto;
-            object-fit: contain;
-        }
-        .header h1 {
-            color: #004163;
-            font-size: 26px;
-            margin-bottom: 5px;
-        }
-        .header p {
-            color: #cb2027;
-            font-weight: bold;
-            font-size: 16px;
-        }
-        /* Search Bar */
-        .search-box {
-            margin-bottom: 20px;
-            position: relative;
-        }
-        .search-box input {
-            width: 100%;
-            padding: 14px 20px;
-            font-size: 16px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            outline: none;
-            transition: 0.3s;
-        }
-        .search-box input:focus {
-            border-color: #004163;
-            box-shadow: 0 0 8px rgba(0, 65, 99, 0.2);
-        }
-        /* Table Styles */
-        .table-responsive {
-            overflow-x: auto;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-        th, td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-        }
-        th {
-            background-color: #004163;
-            color: white;
-            font-weight: 600;
-        }
-        tr:hover {
-            background-color: #f8f9fa;
-        }
-        /* Call Button styling */
-        .btn-call {
-            display: inline-flex;
-            align-items: center;
-            background-color: #28a745;
-            color: white;
-            text-decoration: none;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-weight: 500;
-            font-size: 14px;
-            transition: 0.2s;
-        }
-        .btn-call:hover {
-            background-color: #218838;
-        }
-        .btn-call span {
-            margin-right: 5px;
-        }
-        .no-result {
-            display: none;
-            text-align: center;
-            padding: 20px;
-            color: #777;
-            font-size: 16px;
-        }
-        /* Footer Styling */
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #ddd;
-            font-size: 15px;
-            color: #555;
-        }
-        .footer strong {
-            color: #004163;
-        }
-        @media (max-width: 600px) {
-            body { padding: 10px; }
-            .container { padding: 15px; }
-            .logo-container { flex-direction: column; gap: 5px; }
-            .police-logo { width: 80px; }
-            .header h1 { font-size: 20px; }
-            th, td { padding: 10px 8px; font-size: 14px; }
-        }
-    </style>
+    <title>मेro पृष्ठ</title>
 </head>
 <body>
-
-
-
-    <!-- Footer with Developer Credits -->
-    <div class="footer">
-        <strong>Developer by: प्रहरी सहायक हवल्दार धर्मानन्द देवकोटा</strong>
-    </div>
-</div>
-
-<script>
-    // 237 Police Staff Data Array
+    <h1>नमस्ते संसार!</h1>
+    <p>यो मेरो पहिलो index.html फाइल हो।</p>
+</body>
+</html>प्र.ना.उ.,राजु अधिकारी,Raju Adhikari,9881188424
+प्र.नि.,कौशल पराजुली,Kaushal Parajuli,9847572621
+प्र.नि.,विकास कुमार धामी,Bikash Kumar Dhami,9862447590
+प्र.नि.,गणेश ज्ञवाली,Ganesh Gyawali,9841639483
+प्र.ना.नि.,किसन खड्का,Kisan Khadka,9851284577
+प्र.ना.नि.,खगेन्द्र श्रेष्ठ,Khagendra Shrestha,9858090557
+प्र.ना.नि.,दिलिप कुमार चौधरी,Dilip Kumar Chaudhary,9841970555
+प्र.स.नि.,दिलिप योगी,Dilip Yogi,9848286311
+प्र.स.नि.,बिमल खनाल,Bimal Khanal,9866583204
+प्र.स.नि.,गिर बहादुर खत्री (अशक्त),Gir Bahadur Khatri (Ashakta),9857890099
+प्र.स.नि.,शम्भु नेपाली,Shambhu Nepali,9849020852
+प्र.स.नि.,बिर बहादुर थापा,Bir Bahadur Thapa,9844951456
+प्र.स.नि.,भिम बहादुर गुरुङ,Bhim Bahadur Gurung,9848597833
+प्र.स.नि.,सन्तोष कुमार के.सी.,Santosh Kumar K.C.,9857090198
+प्र.ब.ह.,शम्भु श्रेष्ठ,Shambhu Shrestha,9844787596
+प्र.ब.ह.,भुप बहादुर बि.क.,Bhup Bahadur B.K.,9847866169
+प्र.ब.ह.,कृष्ण बहादुर नेपाली,Krishna Bahadur Nepali,9857890474
+प्र.ब.ह.,भक्ति प्रसाद पाण्डे,Bhakti Prasad Pandey,9857090147
+प्र.ब.ह.,लाल बहादुर बोहोरा,Lal Bahadur Bohora,9858490077
+प्र.ब.ह.,बम बहादुर कुँवर,Bam Bahadur Kunwar,9848542223
+प्र.ह.,राम सरन कहार,Ram Saran Kahar,9847326088
+प्र.ह.,पुष्पजंग शाही,Pushpajung Shahi,9866703597
+प्र.ह.,राम बहादुर दमाई,Ram Bahadur Damai,9866225525
+प्र.ह.,ध्रुव थापा,Dhruba Thapa,9858090297
+प्र.ह.,मंगल थारू,Mangal Tharu,9848008964
+प्र.ह.,बिनोद कुमार नेपाली,Binod Kumar Nepali,9865546444
+प्र.ह.,रामदेव चौधरी,Ramdev Chaudhary,9849176620
+प्र.ह.,गौतम सिंह सिख,Gautam Singh Sikh,9860009258
+प्र.ह.,दिपक बहादुर भण्डारी,Dipak Bahadur Bhandari,9848138730
+प्र.ह.,प्रकाश सिंजाली,Prakash Sinjali,9857091195
+प्र.ह.,मिना कुमाल,Mina Kumal,9857091194
+प्र.ह.,दिपक राज गिरी,Dipak Raj Giri,9868107680
+प्र.ह.,सरद कुमार चौधरी,Sarad Kumar Chaudhary,9841023642
+प्र.स.ह.,हिरालाल राना,Hiralal Rana,9857890453
+प्र.स.ह.,प्रेम बहादुर चलाउने,Prem Bahadur Chalaune,9844840538
+प्र.स.ह.,बन्दना लामिछाने,Bandana Lamichhane,9840124988
+प्र.स.ह.,उदय चौधरी,Udaya Chaudhary,9847967122
+प्र.स.ह.,दुर्गा बहादुर पुन,Durga Bahadur Pun,9857899999
+प्र.स.ह.,मिन बहादुर रुचाल,Min Bahadur Ruchal,9847516775
+प्र.स.ह.,बालुराम थापा मगर,Baluram Thapa Magar,9857090855
+प्र.स.ह.,लिलाधर पाण्डे,Liladhar Pandey,9848014437
+प्र.स.ह.,गणेश कुमार चौधरी,Ganesh Kumar Chaudhary,9863333384
+प्र.स.ह.,ओम शंकर चौधरी,Om Shankar Chaudhary,9840585613
+प्र.स.ह.,विजय चौधरी,Bijay Chaudhary,9857890449
+प्र.स.ह.,सपना भट्टराई,Sapana Bhattarai,9861620554
+प्र.स.ह.,लक्ष्मण थारु,Laxman Tharu,9746564599
+प्र.स.ह.,कृष्ण बहादुर सार्की,Krishna Bahadur Sarki,9864345510
+प्र.स.ह.,लक्ष्मण चन्द,Laxman Chand,9822404042
+प्र.स.ह.,रविन्द्र चौधरी,Rabindra Chaudhary,9863142927
+प्र.स.ह.,रवि नेपाली,Rabi Nepali,9865421300
+प्र.स.ह.,सावित्रा खत्री,Sabitra Khatri,9867242647
+प्र.स.ह.,पवित्रा खड्का,Pabitra Khadka,9857837730
+प्र.स.ह.,यम प्रसाद दाहाल,Yam Prasad Dahal,9844915485
+प्र.स.ह.,मन बहादुर भण्डारी,Man Bahadur Bhandari,9869974441
+प्र.स.ह.,चन्द्र बहादुर दर्जी,Chandra Bahadur Darji,9857890216
+प्र.स.ह.,सुरेन्द्र के.सी.,Surendra K.C.,9868123145
+प्र.स.ह.,सुनिल थारु,Sunil Tharu,9858090444
+प्र.स.ह.,रमेश बहादुर थापा मगर,Ramesh Bahadur Thapa Magar,9848262579
+प्र.स.ह.,कृष्ण प्रसाद कँडेल,Krishna Prasad Kandel,9866900333
+प्र.स.ह.,कमल खनाल,Kamal Khanal,9866836881
+प्र.ज.,सुशिला कुमारी थारु,Sushila Kumari Tharu,9748744406
+प्र.ज.,लक्ष्मी थारु,Laxmi Tharu,9866869742
+प्र.ज.,अन्जन वली,Anjan Wali,9867502877
+प्र.ज.,भेजन घर्ति,Bhejan Gharti,9744304966
+प्र.ज.,निरमा थारू,Nirma Tharu,9826500146
+प्र.ज.,रमा चौधरी,Rama Chaudhary,9809537079
+प्र.ज.,मोहनसिंह ठगुन्ना,Mohansingh Thagunna,9869912256
+प्र.ज.,भरत विश्वकर्मा,Bharat Bishwakarma,9822841803
+प्र.ज.,टिका घर्तिमगर,Tika Ghartimagar,9860011590
+प्र.ज.,आशा सुनार,Asha Sunar,9768346850
+प्र.ज.,विशाल पुन मगर,Bishal Pun Magar,9869721012
+प्र.ज.,रामचन्द्र पुन मगर,Ramchandra Pun Magar,9829556331
+प्र.ज.,हिरालाल दाहाल,Hiralal Dahal,9742581242
+प्र.ज.,हिरालाल शाही,Hiralal Shahi,9843765613
+प्र.ज.,खिमराज भण्डारी,Khimraj Bhandari,9762327562
+प्र.ज.,मेनिका बि.क.,Menika B.K.,9848015745
+प्र.ज.,मनु बहादुर खत्री,Manu Bahadur Khatri,9857092131
+प्र.ज.,ममता चौधरी,Mamata Chaudhary,9866744037
+प्र.ज.,तारा बहादुर सारु,Tara Bahadur Saru,9867850115
+प्र.ज.,गोरख बहादुर बस्नेत,Gorakh Bahadur Basnet,9851341743
+प्र.ज.,सतिराम परियार,Satiram Pariyar,9857091667
+प्र.ज.,टेमराज आले,Temraj Ale,9854090752
+प्र.ज.,सुरेश चन्द्र यादव,Suresh Chandra Yadav,9864883521
+प्र.ज.,रेवन्त विष्ट,Rewant Bista,986256161
+प्र.ज.,जानुका रेगामी,Januka Regami,9869786527
+प्र.ज.,विष्णु घर्ति मगर,Bishnu Gharti Magar,9869839392
+प्र.ज.,ऋषी पुरी,Rishi Puri,9841832338
+प्र.ज.,पर्शु थारु,Parshu Tharu,9866849140
+प्र.ज.,दान बहादुर नेपाली,Dan Bahadur Nepali,9867802977
+प्र.ज.,रिमा दहित थारु,Rima Dahit Tharu,9768279771
+प्र.ज.,शुसान्त बहादुर थारु,Shusanta Bahadur Tharu,9842395591
+प्र.ज.,नरेन्द्र विष्ट,Narendra Bista,9842991036
+प्र.ज.,विष्णु कुमार रोका,Bishnu Kumar Roka,9864700500
+प्र.ज.,प्रशुराम कोईरी,Prashuram Koiri,9860724146
+प्र.ज.,प्रवेश थारु,Prabesh Tharu,9840487818
+प्र.ज.,मेघ राज खड्का,Megh Raj Khadka,9847722520
+प्र.ज.,लिला बुढा मगर,Lila Budha Magar,9866704699
+प्र.ज.,दिनेश चौधरी,Dinesh Chaudhary,9866734862
+प्र.ज.,लाहानी थारु,Lahani Tharu,9861236929
+प्र.ज.,सुदन आचार्य,Sudan Acharya,9867256610
+प्र.ज.,बयन रोका मगर,Bayan Roka Magar,9863126660
+प्र.ज.,टिकाराम घर्ती,Tikaram Gharti,9866608461
+प्र.ज.,सम्झना बि.क.,Samjhana B.K.,9761587822
+प्र.का.स.,कृष्ण बहादुर बि.क.,Krishna Bahadur B.K.,9749763187
+प्र.का.स.,प्रेम पुन,Prem Pun,9846391993
+प्र.का.स.,विष्णु बहादुर रोका क्षेत्री,Bishnu Bahadur Roka Chhetri,9849863634
+प्र.का.स.,शिवलाल बिष्ट,Shivalal Bista,9868616952
+प्र.का.स.,विनोद कुमाल के.एम.,Binod Kumal K.M.,9848823449
+प्र.का.स.,हिम बहादुर पुन मगर,Him Bahadur Pun Magar,9867141317
+प्र.का.स.,किसन सोमै मगर,Kisan Somai Magar,9767644777
+प्र.नि.,राम नारायण गुप्ता,Ram Narayan Gupta,9851281961
+प्र.व.ना.नि.,शरण बहादुर भण्डारी,Sharan Bahadur Bhandari,9848064631
+प्र.स.नि.,बसन्तराज गिरी,Basantaraj Giri,9848030885
+प्र.स.नि.,ओम प्रकाश रोका,Om Prakash Roka,
+प्र.ब.ह.,पुष्पा शाह,Pushpa Shah,9866714087
+प्र.ब.ह.,याम बहादुर थापा,Yam Bahadur Thapa,9846380520
+प्र.ह.,रिंकु सिंह सिख,Rinku Singh Sikh,9868143298
+प्र.ह.,जोख बहादुर चौधरी,Jokh Bahadur Chaudhary,9844941081
+प्र.स.ह.,विरबल चौधरी,Birbal Chaudhary,9847967098
+प्र.स.ह.,भरत कुमार रावल,Bharat Kumar Rawal,9848960355
+प्र.स.ह.,सन्दिप हिस्की,Sandip Hiski,9860056735
+प्र.स.ह.,करन लाल पुन,Karan Lal Pun,9857090892
+प्र.स.ह.,नविन चौधरी,Nabin Chaudhary,9841136527
+प्र.ज.,गिरिजा न्यौपाने,Girija Neupane,9848920699
+प्र.ज.,शान्ती चौधरी,Shanti Chaudhary,9864974854
+प्र.ज.,विष्णु कुमारी मगर,Bishnu Kumari Magar,9867452417
+प्र.ज.,खिमलाल बुढाथोकी,Khimlal Budhathoki,9864345797
+प्र.ज.,बाल कुमारी रामजाली मगर,Bal Kumari Ramjali Magar,9869702091
+प्र.ज.,सुर्य बहादुर पल्ली मगर,Surya Bahadur Palli Magar,9844827134
+प्र.ज.,राजेश भुल,Rajesh Bhul,9816509112
+प्र.ज.,सुनिल पासी,Sunil Pasi,9846131345
+प्र.ज.,महेश्वर यादव,Maheshwar Yadav,9743767112
+प्र.का.स.,हरि बहादुर मगर,Hari Bahadur Magar,9847734673
+प्र.नि.,महेश्वरी बिष्ट,Maheshwari Bista,9843865965
+प्र.स.नि.,रेकम थापा,Rekam Thapa,9858032512
+प्र.स.नि.,नारायण पराजुली,Narayan Parajuli,9857090087
+प्र.स.नि.,प्रकाश थापा,Prakash Thapa,9863152953
+प्र.स.नि.,नारायण बहादुर खड्का,Narayan Bahadur Khadka,9847838060
+प्र.ब.ह.,राम बहादुर चौधरी,Ram Bahadur Chaudhary,9847186068
+प्र.ब.ह.,दुर्गालाल चौधरी,Durgalal Chaudhary,9847806575
+प्र.ह.,चन्द्रा कुमारी राना,Chandra Kumari Rana,9866160500
+प्र.ह.,यम बहादुर गाहा मगर,Yam Bahadur Gaha Magar,9846159000
+प्र.ह.,प्रेम बहादुर दर्जी,Prem Bahadur Darji,9847990008
+प्र.ह.,कृष्ण बहादुर खत्री,Krishna Bahadur Khatri,9847305780
+प्र.ह.,शिव कुमार चौधरी,Shiv Kumar Chaudhary,9845298286
+प्र.स.ह.,मन्जु कुवर,Manju Kunwar,9867100422
+प्र.स.ह.,धन बहादुर महत,Dhan Bahadur Mahat,9766458728
+प्र.स.ह.,हिमाल नेपाली,Himal Nepali,9847985436
+प्र.ज.,शुसान्त सुनार,Shusanta Sunar,9863703016
+प्र.ज.,दिनेश चौधरी,Dinesh Chaudhary,9765853391
+प्र.ज.,भुप्नेर घर्तिमगर,Bhupner Ghartimagar,9869984753
+प्र.ज.,करिना चौधरी,Karina Chaudhary,9822990191
+प्र.ज.,पुजा चौधरी,Puja Chaudhary,9848366465
+प्र.ज.,सन्तोस अधिकारी,Santos Adhikari,9866914744
+प्र.ज.,सारदा घर्तिमगर,Sarada Ghartimagar,
+प्र.ज.,चन्द्र बहादुर पुन,Chandra Bahadur Pun,9861099204
+प्र.ज.,सपना कुमारी राना,Sapana Kumari Rana,9848540894
+प्र.ज.,घनश्याम भुषाल,Ghanshyam Bhusal,9863291064
+प्र.ज.,मुकु बहादुर पुन,Muku Bahadur Pun,9844968665
+प्र.ज.,सन्दिप क्षेत्री,Sandip Chhetri,9825218464
+प्र.ज.,प्रकाश के.एम.,Prakash K.M.,9840065510
+प्र.ज.,संजय चौधरी,Sanjay Chaudhary,9807467302
+प्र.का.स.,याम बहादुर जि.सी.,Yam Bahadur G.C.,9844708736
+प्र.स.नि.,सिउधन खत्री,Siudhan Khatri,9847852547
+प्र.ह.,सुवास जि.सी.,Subas G.C.,9868215647
+प्र.स.ह.,सिताराम चौधरी,Sitaram Chaudhary,9847803313
+प्र.स.ह.,सुमन कुमार भण्डारी,Suman Kumar Bhandari,9848378686
+प्र.स.ह.,प्रभात थापा,Prabhat Thapa,9849754340
+प्र.ज.,आर्यन पुन मगर,Aryan Pun Magar,9867065787
+प्र.ज.,जिवन चौधरी,Jiban Chaudhary,9744267144
+प्र.ज.,सरोज परियार,Saroj Pariyar,9857890409
+प्र.ज.,नविन हरिजन,Nabin Harijan,9809885315
+प्र.नि.,सुजन बाबु विश्वकर्मा,Sujan Babu Bishwakarma,9867635685
+प्र.ना.नि.,हस्ते घर्तिमगर,Haste Ghartimagar,9857821717
+प्र.स.नि.,टेक बहादुर रावल,Tek Bahadur Rawal,9768319479
+प्र.ब.ह.,श्रीकृष्ण भट्ट,Shrikrishna Bhatta,9847509070
+प्र.ब.ह.,गणेश बहादुर रावल,Ganesh Bahadur Rawal,9848135181
+प्र.ह.,भगवानदिन यादव,Bhagwandin Yadav,9849822043
+प्र.ह.,वामदेव गिरी,Wamdev Giri,9860176634
+प्र.ह.,पुनिराम चौधरी,Puniram Chaudhary,9767615860
+प्र.स.ह.,कृष्ण बहादुर सारू,Krishna Bahadur Saru,9844856006
+प्र.स.ह.,गंगा घर्ती मगर,Ganga Gharti Magar,9847952646
+प्र.ज.,जिरा नेपाली,Jira Nepali,9806210834
+प्र.ज.,अनिल परियार,Anil Pariyar,9868660782
+प्र.ज.,बालाराम झाक्री मगर,Balaram Jhakri Magar,9864740431
+प्र.ज.,सुर्य बहादुर सुनार,Surya Bahadur Sunar,9761572271
+प्र.ज.,सोम कुमारी महरा,Som Kumari Mahara,9866920539
+प्र.ज.,केशव वि.क.,Keshav B.K.,9843014849
+प्र.ज.,विकाश सुनार,Bikash Sunar,9847000330
+प्र.ज.,गंगाराम बि.क.,Gangaram B.K.,9840784671
+प्र.ज.,कल्पना घर्तिमगर,Kalpana Ghartimagar,9866274463
+प्र.ज.,आशिस कुमार श्रेष्ठ,Ashis Kumar Shrestha,9867466390
+प्र.ज.,पुनम महतो,Punam Mahato,9815550873
+प्र.का.स.,चन्द्र बहादुर थारु,Chandra Bahadur Tharu,9748717399
+प्र.स.नि.,शिवलाल पौडेल,Shivalal Paudel,9848074989
+प्र.ह.,सिताराम चौधरी,Sitaram Chaudhary,9866710571
+प्र.ज.,अमर वली,Amar Wali,9844723847
+प्र.ज.,युवराज बस्याल,Yubaraj Basyal,9822876153
+प्र.ज.,देवेन्द्र विश्वकर्मा,Devendra Bishwakarma,9844857356
+प्र.ज.,अर्जुन घर्तिमगर,Arjun Ghartimagar,9826520248
+प्र.स.नि.,निर्दोष जि.सी.,Nirdosh G.C.,9867729616
+प्र.ह.,चित्र बहादुर के.सी.,Chitra Bahadur K.C.,9869597240
+प्र.ह.,उपेन्द्र थापा,Upendra Thapa,9847163265
+प्र.स.ह.,भनिराम थारु,Bhaniram Tharu,9868162667
+प्र.स.ह.,विर कुमारी चौधरी,Bir Kumari Chaudhary,9868116349
+प्र.स.ह.,नरेन्द्र थापा मगर,Narendra Thapa Magar,9749905395
+प्र.ज.,सविता थापा,Sabita Thapa,9867686878
+प्र.ज.,दुर्गा तङ्नामी,Durga Tangnami,9869793002
+प्र.का.स.,मदन खड्का,Madan Khadka,9847977112
+प्र.स.नि.,मिन बहादुर सेनवली,Min Bahadur Senwali,9866930873
+प्र.ह.,प्रेम नारायण चौधरी,Prem Narayan Chaudhary,9819203296
+प्र.स.ह.,होमजंग चन्द,Homjang Chand,9867823188
+प्र.ज.,विष्णु विष्ट,Bishnu Bista,9843625506
+प्र.ज.,सरोज मल्ल,Saroj Malla,9847801630
+प्र.ज.,टिकाराम गिरी,Tikaram Giri,9866971538
+प्र.ज.,दिपक बि.क.,Dipak B.K.,9849186068
+प्र.का.स.,इन्द्र बहादुर कुवर,Indra Bahadur Kunwar,9847389921
+प्र.स.नि.,मोहन बिष्ट,Mohan Bista,9864556176
+प्र.ह.,बम बहादुर खासु,Bam Bahadur Khasu,9846336489
+प्र.ह.,दयाराम यादव,Dayaram Yadav,9708591141
+प्र.ह.,मनोज प्रसाद पाण्डे,Manoj Prasad Pandey,9857090089
+प्र.स.ह.,अमर राज चौधरी,Amar Raj Chaudhary,9848926855
+प्र.स.ह.,प्रविन चौधरी,Prabin Chaudhary,9851282363
+प्र.ज.,राज कुमार चौधरी,Raj Kumar Chaudhary,9866717828
+प्र.ज.,धिरज चौधरी,Dhiraj Chaudhary,9822970085
+प्र.ज.,दिपा श्रेष्ठ,Dipa Shrestha,9864957052
+प्र.ब.ह.,रेशम बहादुर रेउले,Resham Bahadur Reule,9844844990
+प्र.स.ह.,निराकार श्रेष्ठ,Nirakar Shrestha,9843171600
+प्र.स.ह.,विशाल चन्द,Bishal Chand,9868128616
+प्र.स.ह.,नविन पुन,Nabin Pun,9847958710
+प्र.ज.,चेतलाल बि.क.,Chetlal B.K.,9866961251
+प्र.ज.,इन्द्रदेव डाँगी,Indradev Dangi,9866164255
+प्र.स.नि.,फत्तेसिंह थारु,Fattesingh Tharu,9848070769
+प्र.ह.,मन्नु कुमार चौधरी,Mannu Kumar Chaudhary,9868002500
+प्र.ह.,शिव प्रसाद चौधरी,Shiv Prasad Chaudhary,9849218573
+प्र.स.ह.,रिता चौधरी,Rita Chaudhary,9867596573
+प्र.ज.,सुरेन्द्र चौधरी,Surendra Chaudhary,9841829834
+प्र.ज.,तिलक के.सी.,Tilak K.C.,9863684391
+प्र.स.नि.,बिरवल वली,Birbal Wali,9847878771
+प्र.ह.,हस्तविक चौधरी,Hastabir Chaudhary,9867036593
+प्र.स.ह.,जित चौधरी,Jit Chaudhary,9849516951
+प्र.स.ह.,टोप बहादुर बुढा,Top Bahadur Budha,9868202257
+प्र.ज.,समन रावत,Saman Rawat,9822920116
+प्र.स.नि.,चन्द्रदेव कुवरं,Chandradev Kunwar,9857890008
+प्र.ह.,दाम बहादुर बि.सी.,Dam Bahadur B.C.,9846790964
+प्र.स.ह.,पुर्ण बहादुर घर्ति मगर,Purna Bahadur Gharti Magar,9844989704
+प्र.स.ह.,लिला कुमारी घर्ती मगर,Lila Kumari Gharti Magar,9868620080
+प्र.ज.,विशाल घर्तीमगर,Bishal Ghartimagar,9844726135
+प्र.ज.,सुमन भट्टराई,Suman Bhattarai,9848497200
+प्र.ज.,सुरज थारु,Suraj Tharu,9868006703
+प्र.ज.,पवित्रा के.सी. (सारु),Pabitra K.C. (Saru),9809527204
+प्र.ना.नि.,शेर बहादुर बुढाथोकी,Sher Bahadur Budhathoki,9841012060
+प्र.ह.,कृष्ण बहादुर कठायत,Krishna Bahadur Kathayat,9866927019
+प्र.ह.,नारायण प्रसाद पन्थी,Narayan Prasad Panthi,9847384022
+प्र.स.ह.,दिपा थापा,Dipa Thapa,9869306084
+प्र.ज.,राम कुमार थारु,Ram Kumar Tharu,9849933048
+प्र.ज.,राजदेव चौधरी,Rajdev Chaudhary,9847800522
+प्र.स.नि.,सौजन डाँगी,Saujan Dangi,9866983667
+प्र.ह.,संजय पासी,Sanjay Pasi,9845414315
+प्र.ह.,गञ्ज बहादुर भण्डारी,Ganja Bahadur Bhandari,9849095330
+प्र.स.ह.,प्रदिप चौधरी,Pradip Chaudhary,9862736123
+प्र.स.ह.,निम बहादुर खड्का,Nim Bahadur Khadka,9848294403
+प्र.स.ह.,राकेश चौधरी,Rakesh Chaudhary,9864821762
+प्र.ज.,अरुण कुमार चौधरी,Arun Kumar Chaudhary,9761770988
+प्र.ना.नि.,चेतराम चौधरी,Chetram Chaudhary,9868353293
+प्र.ह.,मोहन सिंह नेपाली,Mohan Singh Nepali,9846639210
+प्र.स.ह.,नारायण घिमिरे,Narayan Ghimire,9860643791
+प्र.ज.,सञ्जय सुनार,Sanjay Sunar,9867173286
+प्र.ज.,माया कुमारी थारु,Maya Kumari Tharu,9848356074
+प्र.ज.,जुजु गुरुङ,Juju Gurung,9814588742
+प्र.ज.,सुनिल गुरुङ,Sunil Gurung,9848919839
+प्र.स.नि.,कृष्ण बहादुर माझी,Krishna Bahadur Majhi,9847512142
+प्र.ह.,महेन्द्र बहादुर थापा,Mahendra Bahadur Thapa,9846456664
+प्र.ह.,रमेश राना,Ramesh Rana,9849385549
+प्र.ज.,अर्जुन खड्का,Arjun Khadka,9819545586
+प्र.ज.,सुमित्रा योगी,Sumitra Yogi,9800516238
+प्र.ज.,संगिता श्रेष्ठ,Sangita Shrestha,9866582120
+प्र.स.नि.,सत्रोहन चौधरी,Satrohan Chaudhary,9848335665
+प्र.ह.,दिलिप कुमार थारू,Dilip Kumar Tharu,9849378153
+प्र.ह.,लालदास थारु,Laldas Tharu,9849671339
+प्र.स.ह.,बिना थापा मगर,Bina Thapa Magar,9843813045
+प्र.ज.,लक्ष्मण चौधरी थारु,Laxman Chaudhary Tharu,9857092086
+प्र.ज.,राकेश सुनार,Rakesh Sunar,9843322985
+प्र.ज.,बल बहादुर वि.क.,Bal Bahadur B.K.,9849332177
+प्र.ज.,सरीता घर्ती मगर,Sarita Gharti Magar,9842918617
+प्र.ज.,रिम बहादुर सोमै,Rim Bahadur Somai,9745431153
+प्र.ज.,शेखर बि.क.,Shekhar B.K.,9814059656
+प्र.ज.,रमेश कुमार चौधरी,Ramesh Kumar Chaudhary,9809883204
+प्र.ज.,मोहन सिंह डाँगी,Mohan Singh Dangi,9841540605
+प्र.का.स.,सन्तलाल कसाई,Santalal Kasai,9847930128
+प्र.स.ह.,गिर बहादुर खड्का,Gir Bahadur Khadka,9866903288
+प्र.स.ह.,धर्मानन्द देवकोटा,Dharmananda Devkota,9860050503
+प्र.ज.,दिनेश बहादुर कनौजे मगर,Dinesh Bahadur Kanauje Magar,9827457961
+प्र.ज.,निमराज कुमाल,Nimraj Kumal,9822885901
+प्र.ज.,शिव शंकर थारु,Shiv Shankar Tharu,9822494820
+प्र.ह.,खकेन्द्र के.सी.,Khakendra K.C.,9868632672
+प्र.स.ह.,गोविन्द घर्ति मगर,Gobinda Gharti Magar,9844378533
+प्र.स.ह.,निशा कुमाल,Nisha Kumal,9847222895
+प्र.ज.,सिर्जन चौधरी,Sirjan Chaudhary,9762595345
+प्र.ज.,कृष्ण चन्द,Krishna Chand,9842343333
+प्र.ज.,सुनिल रोका मगर,Sunil Roka Magar,9845717367
+प्र.स.नि.,फजलेबारी मुसलमान,Fajlebari Musalman,9857890786
+प्र.ह.,शोव बहादुर अधिकारी,Shob Bahadur Adhikari,9866928333
+प्र.स.ह.,पुरुषोतम वली,Purushotam Wali,9742232749
+प्र.स.ह.,सन्तोष मल्ल,Santosh Malla,9864981796
+प्र.स.ह.,अरविन्द कुमार चौधरी,Arabinda Kumar Chaudhary,9841786295
+प्र.स.ह.,डिल्लीराज खनाल,Dilliraj Khanal,9847553158
+प्र.ज.,पंकज चौधरी,Pankaj Chaudhary,9864803916
+प्र.ज.,कृष्ण बहादुर रखाल,Krishna Bahadur Rakhal,9867087115
+प्र.स.नि.,गोपाल जेठारा,Gopal Jethara,9842660854
+प्र.ह.,जुद्ध बहादुर बि.क.,Juddha Bahadur B.K.,9869475191
+प्र.स.ह.,रमेश थापा,Ramesh Thapa,9847693355
+प्र.ज.,प्रकाश गिरी,Prakash Giri,9864960795
+प्र.ज.,लिल बहादुर पुन मगर,Lil Bahadur Pun Magar,9844271259
+प्र.स.नि.,डण्ड बहादुर पुन,Danda Bahadur Pun,9849395392
+प्र.ह.,राजेन्द्र चौधरी,Rajendra Chaudhary,9868020460
+प्र.ह.,राम लखन थारु,Ram Lakhan Tharu,9860406948
+प्र.ज.,धन बहादुर सार्की,Dhan Bahadur Sarki,9766435866
+प्र.ज.,राम प्रकाश यादव,Ram Prakash Yadav,9744310072
+प्र.ब.ह.,ठाकुर प्रसाद चौधरी,Thakur Prasad Chaudhary,9768993902
+प्र.ब.ह.,दिपक बहादुर धामी,Dipak Bahadur Dhami,9849734707
+प्र.ज.,मनिष हरिजन,Manish Harijan,9845997801
+प्र.ज.,विमल वि.क.,Bimal B.K.,9803866801
+प्र.ज.,कपिल कुमार बाठामगर,Kapil Kumar Bathamagar,9868620500
+प्र.ज.,संजय कुमार चौधरी,Sanjay Kumar Chaudhary,9809859078
+प्र.ज.,गोविन्द महर,Gobinda Mahar,9840693207
+प्र.स.नि.,पासमान कैला,Pasman Kaila,9868375535
+प्र.ह.,किरीम चौधरी,Kirim Chaudhary,9845226715
+प्र.स.ह.,जिम बहादुर रोकाया,Jim Bahadur Rokaya,9868162759
+प्र.ज.,केशव पुन,Keshav Pun,9749758631
+प्र.ज.,किरण चौधरी,Kiran Chaudhary,9765976514
+प्र.ना.नि.,शशीराम वली,Shashiram Wali,9847845474
+प्र.ह.,गोविन्द्र बहादुर गुरुङ,Gobindra Bahadur Gurung,9860532916
+प्र.स.ह.,हिमाल जि.सी.,Himal G.C.,9848096143
+प्र.स.ह.,रंग बहादुर बस्नेत,Ranga Bahadur Basnet,9861590139
+प्र.ज.,लोकेन्द्र चन्द,Lokendra Chand,9866084732
+प्र.ज.,सविना कुवँर,Sabina Kunwar,9748760889
+प्र.ना.नि.,गोगन सिंह,Gogan Singh,9857871915
+प्र.ब.ह.,टंक बहादुर मल्ल,Tanka Bahadur Malla,9868300336
+प्र.ह.,सुर्य बहादुर खड्का,Surya Bahadur Khadka,9847861884
+प्र.ह.,सुरेन्द्र अधिकारी,Surendra Adhikari,9847881907
+प्र.स.ह.,लिला कुमारी वली,Lila Kumari Wali,9858090699
+प्र.स.ह.,गोपालमणी चौधरी,Gopalmani Chaudhary,9845721475
+प्र.स.ह.,धन बहादुर पुन,Dhan Bahadur Pun,9840969809 cug
+प्र.ज.,ईश्वरी बिष्ट,Ishwari Bista,9864351799
+प्र.ज.,तुला राम लोहार,Tula Ram Lohar,9863090379
+प्र.ब.ह.,रेशम राज रेग्मी,Resham Raj Regmi,9848125178
+प्र.ह.,गोविन्द परियार,Gobinda Pariyar,9867608180
+प्र.ज.,राम बाबु गोडिया,Ram Babu Godiya,9842321608
+प्र.ज.,अनिता चौधरी,Anita Chaudhary,9814511414
+प्र.ज.,अशोक कुमार थारु,Ashok Kumar Tharu,9857092374
+प्र.ज.,रमेश सार्की,Ramesh Sarki,9848801158
+प्र.ह.,जिवन खत्री,Jiban Khatri,9765573755
+प्र.स.ह.,जनक थापा मगर,Janak Thapa Magar,9847134512
+प्र.स.ह.,रेकम खड्का,Rekam Khadka,9867210393
+प्र.स.ह.,सुरेश चन्द,Suresh Chand,9849435619
+प्र.ज.,लक्ष्मण सुनार,Laxman Sunar,9742986634
+प्र.ज.,टिका कुँवर,Tika Kunwar,9857090585
+प्र.ना.नि.,विष्णु प्रसाद न्यौपाने,Bishnu Prasad Neupane,9864722519
+प्र.स.नि.,पिताम्बर भण्डारी,Pitambar Bhandari,9843943428
+प्र.ह.,मदन प्रसाद शर्मा,Madan Prasad Sharma,9858071773
+प्र.ह.,चुमान सिंह पुन,Chuman Singh Pun,9858090911
+प्र.ह.,लक्ष्मण पुरी,Laxman Puri,9857890888
+प्र.स.ह.,ईन्द्र चौधरी,Indra Chaudhary,9844936791
+प्र.स.ह.,आनन्द बेल्बासे,Ananda Belbase,9847489852
+प्र.स.ह.,प्रकाश बिष्ट,Prakash Bista,9860597572
+प्र.स.ह.,टेकराज अधिकारी,Tekraj Adhikari,9862481558
+प्र.ज.,इश्वर सिंह ठकुरी,Ishwar Singh Thakuri,9864343281
+प्र.ज.,जिवराज गिरी,Jibraj Giri,9844836079
+प्र.ज.,ईश्वर घर्ती,Ishwar Gharti,9840969862
+प्र.ज.,सन्तोष चन्द,Santosh Chand,9860808671
+प्र.ज.,पदम के.सी.,Padam K.C.,9867714184
+प्र.ज.,किरण चौधरी,Kiran Chaudhary,9840969773</script>
